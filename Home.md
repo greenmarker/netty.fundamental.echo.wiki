@@ -27,7 +27,7 @@ Aby zaimplementować protokół DISCARD potrzebujemy tylko ignorować wszystkie 
       }
      
       @Override
-      // w Netty'm 3 ta metoda otrzymywała ctx i obiekt własnego wyjątku Netty'ego: [ExceptionEvent](netty.io/3.10/api/index.html?org/jboss/netty/channnelExceptionEvent.html) e, z którego wyciągało się Throwable cause, tzn.: Throwable cause = e.getCause(); 
+      // w Netty'm 3 ta metoda otrzymywała ctx i obiekt własnego wyjątku Netty'ego: ExceptionEvent e, z którego wyciągało się Throwable cause, tzn.: Throwable cause = e.getCause(); 
       public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {//4
         cause.printStackTrace();       
           
@@ -39,5 +39,4 @@ Aby zaimplementować protokół DISCARD potrzebujemy tylko ignorować wszystkie 
 1. DiscardServerHandler rozszerza ChannelInboundHandlerAdapter, klasę implementującą interfejs ChannelHandler, dostarczającą pustych implementacji metod abstrakcyjnych ChannelHandlera. Dzięki temu my nie musimy pisać tych pustych implementacji metod, tzn. możemy tylko przesłonić @Override te metody, które chcemy zmienić.
 1. Przesłaniamy metodę channelRead(). Tę metodę wywołuje Netty, gdy dostał nowe dane od klienta. Typ jest Object. W tym przypadku typ będzie ByteBuf. Tam będą dane dla nas.
 1. Aby zaimplementować protokół DISCARD, handler ma zignorować otrzymane dane. ByteBuf jest obiektem, który zlicza referencje, tzn. programista musi w handlerze na koniec przetwarzania jawnie wywołać metodę .release(); To MUSI być!
-1. 
-
+1. [ExceptionEvent](https://netty.io/3.10/api/index.html?org/jboss/netty/channnelExceptionEvent.html)
