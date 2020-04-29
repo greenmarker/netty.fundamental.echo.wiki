@@ -5,7 +5,7 @@ Aby uruchomić przykładowy kod przedstawiany w tym rozdziale, potrzebujesz JDK 
 W miarę czytania możesz mieć dodatkowe pytania. 
 Zwróć się do społeczności projektu Netty i wskaż niedokładne informacje, błędy gramatyczne, literówki oraz pomysły na poprawę dokumentacji.
 
-#2. Tworzenie Discard Servera
+# 2. Tworzenie Discard Servera
 
 Najprostszym protokołem na świecie nie jest 'Hello, World!' lecz [DISCARD](https://tools.ietf.org/html/rfc863). To protokół, który ignoruje wszystko co do niego wysyłasz, bez odpowiedzi.
 
@@ -27,7 +27,7 @@ Aby zaimplementować protokół DISCARD potrzebujemy tylko ignorować wszystkie 
       }
      
       @Override
-      // w Netty'm 3 ta metoda otrzymywała ctx i obiekt własnego wyjątku Netty'ego: ExceptionEvent e, z którego wyciągało się Throwable cause, tzn.: Throwable cause = e.getCause(); 
+      // w Netty'm 3 ta metoda otrzymywała ctx i obiekt własnego wyjątku Netty'ego: [ExceptionEvent](netty.io/3.10/api/index.html?org/jboss/netty/channnelExceptionEvent.html) e, z którego wyciągało się Throwable cause, tzn.: Throwable cause = e.getCause(); 
       public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {//4
         cause.printStackTrace();       
           
